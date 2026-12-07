@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animation Studio</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+      color: #f8fafc;
+    }
+    .studio-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 1rem;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .studio-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      border-color: #818cf8;
+      box-shadow: 0 1rem 2rem rgba(99, 102, 241, 0.25);
+    }
+    @keyframes floatHero {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-14px) rotate(2deg); }
+    }
+    .hero-mascot {
+      animation: floatHero 3.5s ease-in-out infinite;
+    }
+    .walk-track {
+      position: relative;
+      width: 100%;
+      height: 110px;
+      overflow: hidden;
+    }
+    @keyframes walkAcross {
+      0% { left: -120px; }
+      100% { left: 100%; }
+    }
+    .walking-character {
+      position: absolute;
+      bottom: 0;
+      width: 110px;
+      height: 110px;
+      animation: walkAcross 13s linear infinite;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-transparent border-bottom border-secondary border-opacity-25">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#">&#10024; Animation Studio</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#studioNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="studioNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link active" href="#showcase">Animations</a></li>
+          <li class="nav-item"><a class="nav-link" href="#reel">Motion Reel</a></li>
+          <li class="nav-item"><a class="nav-link" href="portfolio.html">Portfolio</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="container py-5">
+    <div class="row align-items-center g-4">
+      <div class="col-md-7" data-aos="fade-right">
+        <span class="badge bg-primary mb-2">&#127916; Motion &amp; Character Design</span>
+        <h1 class="display-4 fw-bold mb-3">Bringing Characters to Life</h1>
+        <p class="lead text-light text-opacity-75 mb-4">
+          Explore interactive vector characters, CSS keyframe motion, and scroll-triggered animations.
+        </p>
+        <a href="#showcase" class="btn btn-primary btn-lg me-2">Explore Characters &rarr;</a>
+        <a href="portfolio.html" class="btn btn-outline-light btn-lg">Back to Portfolio</a>
+      </div>
+      <div class="col-md-5 text-center" data-aos="zoom-in">
+        <div class="hero-mascot">
+          <dotlottie-player
+            src="https://lottie.host/4db68bbd-31f6-4cd8-84eb-189de081159a/IGmMCqhzpt.lottie"
+            background="transparent"
+            speed="1"
+            style="width: 280px; height: 280px; margin: 0 auto;"
+            loop
+            autoplay>
+          </dotlottie-player>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Character Showcase Grid -->
+  <section id="showcase" class="container py-5">
+    <h2 class="h3 fw-bold mb-4" data-aos="fade-up">Animated Character Gallery</h2>
+    <div class="row g-4">
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="0">
+        <div class="studio-card p-4 h-100 text-center">
+          <dotlottie-player
+            src="https://lottie.host/4db68bbd-31f6-4cd8-84eb-189de081159a/IGmMCqhzpt.lottie"
+            background="transparent"
+            speed="1"
+            style="width: 170px; height: 170px; margin: 0 auto;"
+            loop
+            autoplay>
+          </dotlottie-player>
+          <h3 class="h5 mt-3">Creative Coder</h3>
+          <p class="small text-light text-opacity-75 mb-0">Smooth looping vector character with floating keyframe motion.</p>
+        </div>
+      </div>
+
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="studio-card p-4 h-100 text-center">
+          <dotlottie-player
+            src="https://lottie.host/975e2571-7d5d-4187-a3d7-1e845c2bb072/2bF87b7n2j.lottie"
+            background="transparent"
+            speed="1.2"
+            style="width: 170px; height: 170px; margin: 0 auto;"
+            loop
+            autoplay>
+          </dotlottie-player>
+          <h3 class="h5 mt-3">Walking Companion</h3>
+          <p class="small text-light text-opacity-75 mb-0">Continuous walk cycle built for horizontal screen traversal.</p>
+        </div>
+      </div>
+
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+        <div class="studio-card p-4 h-100 text-center">
+          <dotlottie-player
+            src="https://lottie.host/4db68bbd-31f6-4cd8-84eb-189de081159a/IGmMCqhzpt.lottie"
+            background="transparent"
+            speed="1.5"
+            style="width: 170px; height: 170px; margin: 0 auto;"
+            loop
+            hover>
+          </dotlottie-player>
+          <h3 class="h5 mt-3">Interactive Hover Character</h3>
+          <p class="small text-light text-opacity-75 mb-0">Hover your mouse over this card to trigger the character motion.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Motion Reel Video -->
+  <section id="reel" class="container py-4 mb-5">
+    <h2 class="h3 fw-bold mb-3" data-aos="fade-right">Featured Animation Video</h2>
+    <div class="ratio ratio-16x9 rounded-4 overflow-hidden shadow-lg" data-aos="zoom-in">
+      <iframe src="https://www.youtube.com/embed/3UuSmbx0Xsg?si=88v8nXLPDC31FGG-" title="Animation Video" allowfullscreen></iframe>
+    </div>
+  </section>
+
+  <!-- Walking Character Track -->
+  <div class="walk-track">
+    <div class="walking-character">
+      <dotlottie-player
+        src="https://lottie.host/975e2571-7d5d-4187-a3d7-1e845c2bb072/2bF87b7n2j.lottie"
+        background="transparent"
+        speed="1"
+        style="width: 110px; height: 110px;"
+        loop
+        autoplay>
+      </dotlottie-player>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-top border-secondary border-opacity-25 text-center py-4">
+    <div class="container">
+      <p class="mb-1">Animation Studio</p>
+      <small class="text-light text-opacity-50">&copy; 2026 &bull; Built with HTML, Bootstrap, AOS &amp; Lottie &#10024;</small>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="https://unpkg.com/@dotlottie/player-component@2.7.12/dist/dotlottie-player.mjs" type="module"></script>
+  <script>
+    AOS.init({
+      duration: 700,
+      once: true
+    });
+  </script>
+</body>
+</html>
